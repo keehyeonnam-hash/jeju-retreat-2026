@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5F3EF">
+<title>제주도 간사리트릿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F5F3EF;--card:#FFF;--ink:#1D1B18;--ink2:#3D3934;--mute:#6B655D;--line:#E8E4DD;--soft:#F0EDE8;--accent:#F5A04A;--accentText:#B4520A;--accentSoft:#FDF0E2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans KR',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #3457B8;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.app{max-width:1440px;margin:0 auto;display:flex;min-height:100vh}
+.side{display:none}
+main{flex:1;min-width:0;padding:20px 20px 110px;display:flex;flex-direction:column;gap:16px}
+.view{display:none;flex-direction:column;gap:16px}
+.view.on{display:flex}
+.card{background:var(--card);border-radius:20px;padding:16px}
+.eyebrow{font-size:12px;font-weight:600;color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:24px;font-weight:700}
+.hero{position:relative;background:var(--accent);border-radius:28px;padding:22px 22px 24px;overflow:hidden;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.hero svg.deco{position:absolute;right:-40px;top:0;pointer-events:none}
+.hero>*:not(.deco){position:relative}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;background:var(--ink);color:#fff;padding:5px 10px;border-radius:999px}
+.hero h1{font-size:30px;line-height:1.2;font-weight:700}
+.hero .date{font-size:14px;font-weight:500;margin-bottom:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;background:#fff;padding:6px 12px;border-radius:999px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline}
+.sec-h h2{font-size:17px;font-weight:700}
+.link{font-size:13px;font-weight:600;color:var(--accentText);padding:10px 0;background:none;border:0}
+.next{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:0}
+.badge-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stack{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.small{font-size:12px;color:var(--mute)}
+.strong{font-size:16px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:#fff;border:0;border-radius:18px;padding:14px 0 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.tile span.c{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.course{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.course button{background:#fff;border:0;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.course .d{font-size:12px;font-weight:700;color:var(--accentText)}
+.course .t{font-size:15px;font-weight:700}
+.course .s{font-size:12px;line-height:1.5;color:var(--mute)}
+.daytabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.daytab{height:60px;border-radius:16px;border:0;background:#fff;color:#5A554E;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:0 16px}
+.daytab b{font-size:15px}.daytab span{font-size:12px;font-weight:500}
+.daytab.on{background:var(--accent);color:var(--ink)}
+.btn{height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.primary{background:var(--accent);color:var(--ink)}
+.btn.ghost{background:#fff;border:1px solid #DDD8D0;font-weight:600}
+.btn.sq{border-radius:12px}
+.tl-row{display:flex;gap:12px}
+.tl-time{width:50px;flex-shrink:0;padding-top:16px;font-size:13px;font-weight:700;text-align:right}
+.tl-rail{width:36px;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+.tl-rail i{width:2px;background:#DDD8D0}
+.tl-rail i.top{height:10px}.tl-rail i.bot{flex:1}
+.tl-rail i.none{background:transparent}
+.tl-dot{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tl-dot .ico{width:20px;height:20px}
+.tl-body{flex:1;min-width:0;padding:6px 0 10px;display:flex;flex-direction:column;gap:6px}
+.tl-card{width:100%;background:#fff;border:2px solid transparent;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;text-align:left}
+.tl-card.sel{background:var(--accentSoft);border-color:var(--accent)}
+.tl-card .tt{font-size:15px;font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--soft);color:#5A554E}
+.tag.warn{background:var(--accentSoft);color:var(--accentText);font-weight:700}
+.tl-sub{font-size:12px;color:var(--mute);padding-left:4px}
+.notice{font-size:12px;line-height:1.5;color:#5A554E;background:var(--accentSoft);border-radius:12px;padding:10px 12px}
+.banner{font-size:13px;border-radius:12px;padding:10px 12px;background:#FFF6D9;color:#6B4E00}
+.banner[hidden]{display:none}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.col{background:#ECE9E3;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.col.over{background:var(--accentSoft)}
+.col-h{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 4px;font-size:14px;font-weight:700}
+.col-h span{font-size:12px;font-weight:500;color:var(--mute)}
+.erow{background:#fff;border-radius:14px;padding:6px 6px 6px 4px;display:flex;align-items:center;gap:6px}
+.erow.drop{box-shadow:0 -3px 0 0 var(--accent)}
+.erow.dragging{opacity:.4}
+.erow .et{width:46px;flex-shrink:0;font-size:12px;font-weight:700;color:#5A554E;text-align:right}
+.grip{width:18px;flex-shrink:0;display:flex;justify-content:center;cursor:grab;color:#A39C92}
+.dot{width:8px;height:8px;border-radius:4px;flex-shrink:0}
+.erow .en{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700;line-height:1.35}
+.ib{width:36px;height:44px;border:0;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ib .ico{width:18px;height:18px}
+.ib.del{background:#FDE7E4;color:#B23A33}
+.ib.txt{width:auto;padding:0 8px;font-size:12px;font-weight:700}
+.addbtn{height:48px;border:2px dashed #D4CEC4;border-radius:12px;background:transparent;color:#5A554E;font-size:13px;font-weight:700}
+.addform{background:#fff;border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.addform label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:#5A554E}
+.addform input,.addform select{height:44px;border:1px solid #DDD8D0;border-radius:10px;padding:0 10px;background:#fff;font-size:14px}
+.f-time{flex:1 1 110px}.f-type{flex:1 1 90px}.f-title{flex:1 1 100%}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.savebar[hidden]{display:none}
+.savebar .stack b{font-size:14px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;height:calc(68px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--mute)}
+.tabbar button.on{color:var(--accentText);font-weight:700}
+.detail-head{display:flex;gap:14px;align-items:center;border-radius:20px;padding:20px}
+.detail-head .badge-ico{background:#fff;width:52px;height:52px;border-radius:16px}
+.detail-head h2{font-size:22px;font-weight:700}
+.desc{font-size:14px;line-height:1.7;color:var(--ink2);white-space:pre-line}
+.menu-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--soft);font-size:14px}
+.menu-row:last-child{border-bottom:0}
+.sig{font-size:10px;font-weight:700;background:var(--accent);padding:2px 6px;border-radius:4px;margin-left:6px}
+.row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.maps a{height:48px;border-radius:14px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.m-kakao{background:#FEE500;color:var(--ink)}.m-naver{background:#027A37;color:#fff}.m-tmap{background:var(--ink);color:#fff}
+.back{width:44px;height:44px;border-radius:22px;border:0;background:#fff;display:flex;align-items:center;justify-content:center}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat3 div{background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.stat3 span{font-size:11px;color:var(--mute)}.stat3 b{font-size:15px}
+.car{border:1px solid #ECE8E1;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.car b{font-size:14px}.car b span{font-weight:500;color:var(--mute)}
+.photo{background:var(--ink);color:#fff;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+.photo .small{color:#D6D1C9}
+.pending{color:var(--mute)}
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(29,27,24,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-bg[hidden]{display:none}
+.modal{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.modal input{height:48px;border:1px solid #DDD8D0;border-radius:12px;padding:0 14px;font-size:16px}
+.err{font-size:13px;color:#B23A33;min-height:18px}
+.desk-only{display:none}
+@media (min-width:960px){
+  .app{min-height:100vh}
+  .side{display:flex;flex:0 0 220px;flex-direction:column;gap:28px;padding:28px 20px;background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+  .side .brand{display:flex;align-items:center;gap:10px}
+  .side .brand i{width:40px;height:40px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+  .side nav{display:flex;flex-direction:column;gap:4px}
+  .side nav a{height:44px;border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:12px;color:#5A554E;font-size:14px;font-weight:600}
+  .side nav a.on{background:var(--accentSoft);color:var(--accentText);font-weight:700}
+  main{padding:28px 32px 40px;gap:24px}
+  .tabbar{display:none}
+  .mob-only{display:none!important}
+  .desk-only{display:flex}
+  .hero{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;padding:28px 32px}
+  .hero h1{font-size:36px}
+  .hero h1 br{display:none}
+  .hero .chip{font-size:15px;padding:10px 16px;border-radius:14px}
+  .hero svg.deco{right:0;top:auto;bottom:0;width:520px;height:160px}
+  .cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  .cols>.view{display:flex}
+  #v-home{display:flex}
+  #v-schedule{flex:3 1 380px;min-width:0;background:#fff;border-radius:24px;padding:22px}
+  #v-detail{flex:2 1 340px;min-width:0}
+  #v-info{flex:1 1 260px;min-width:0}
+  .editing #v-detail,.editing #v-info{display:none}
+  .editing .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl-card{background:#F8F7F4}
+  #v-schedule .daytabs{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:14px}
+  #v-schedule .daytab{height:40px;flex-direction:row;align-items:center;padding:0 16px;border-radius:10px;background:transparent}
+  #v-schedule .daytab.on{background:var(--accent)}
+  #v-schedule .daytab span{display:none}
+  .savebar{position:static;border:0;padding:0;background:none}
+  #v-schedule .top{flex-wrap:wrap;gap:12px}
+  #v-schedule .top>div:first-child{flex:none;white-space:nowrap}
+}
+@media (max-width:959px){
+  .board .col:not(.cur){display:none}
+  .editing .tabbar{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="주 메뉴">
+    <div class="brand"><i><svg class="ico" viewBox="0 0 24 24"><path d="M3 19l6-10 4 6 2-3 6 7z"/></svg></i><span><b style="display:block;font-size:15px">간사리트릿</b><span class="small">CCC 수원지구</span></span></div>
+    <nav>
+      <a href="#v-schedule" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>일정</a>
+      <a href="#v-info"><svg class="ico" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12a1.5 1.5 0 1 0 0-.01"/></svg>숙소·교통</a>
+      <a href="#" id="side-photo" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/></svg>사진 공유</a>
+    </nav>
+    <p class="small" style="margin-top:auto;line-height:1.5">일정은 구글 시트 "앱 일정" 탭과 연결돼 있어요. 시트를 고치면 20초 안에 여기에도 반영돼요.</p>
+  </aside>
+
+  <main id="main">
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="view on" id="v-home">
+      <div class="top mob-only">
+        <div><span class="eyebrow" style="color:var(--accentText);letter-spacing:.04em">CCC 수원지구 · 2026</span><h1 style="font-size:20px">함께 쉬어가요</h1></div>
+      </div>
+      <div class="hero" id="hero"></div>
+      <div class="mob-only" style="display:flex;flex-direction:column;gap:10px">
+        <div class="sec-h"><h2 id="next-h">다음 일정</h2><button class="link" data-go="v-schedule">전체 일정</button></div>
+        <button class="card next" id="next"></button>
+      </div>
+      <div class="tiles mob-only">
+        <button class="tile" data-go="v-info"><span class="c" style="background:#DDF1EE;color:#1B6E63"><svg class="ico" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12a1.5 1.5 0 1 0 0-.01"/></svg></span>숙소</button>
+        <button class="tile" data-go="v-info"><span class="c" style="background:#E3EAFB;color:#3457B8"><svg class="ico" viewBox="0 0 24 24"><path d="M4 16h16v3h-2.5M6.5 19H4v-3M5.5 16l1.8-5.5h9.4l1.8 5.5M8 13.5h.01M16 13.5h.01"/></svg></span>렌트카</button>
+        <a class="tile" id="tile-photo" href="#" target="_blank" rel="noopener"><span class="c" style="background:#FDE7E4;color:#B23A33"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/></svg></span>사진 공유</a>
+        <button class="tile" data-go="v-schedule"><span class="c" style="background:#F3E8DC;color:#7E5225"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg></span>전체 일정</button>
+      </div>
+      <div class="mob-only" style="display:flex;flex-direction:column;gap:10px">
+        <h2 style="font-size:17px">이번 리트릿 코스</h2>
+        <div class="course" id="course"></div>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="view" id="v-schedule" aria-label="일정">
+        <div class="top">
+          <div><span class="eyebrow" id="sch-eyebrow">제주도 간사리트릿</span><h1 id="sch-title">여행 일정</h1></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+            <div class="daytabs desk-only" id="daytabs-desk"></div>
+            <button class="btn" id="edit-btn"></button>
+          </div>
+        </div>
+        <div class="daytabs mob-only" id="daytabs"></div>
+        <p class="notice" id="edit-notice" hidden>손잡이를 끌거나 화살표로 순서를 바꿔요. 같은 날 안에서는 시간 칸은 그대로이고 장소만 옮겨요. 다른 날로 옮긴 일정은 시간을 다시 확인해 주세요.</p>
+        <div class="savebar" id="savebar" hidden>
+          <span class="stack"><b id="save-title"></b><span class="small" id="save-sub"></span></span>
+          <button class="btn ghost sq" id="reset-btn">되돌리기</button>
+          <button class="btn primary sq" id="save-btn">시트에 저장</button>
+        </div>
+        <div id="timeline"></div>
+        <div class="board" id="board" hidden></div>
+      </section>
+
+      <section class="view" id="v-detail" aria-label="장소 상세"></section>
+
+      <section class="view" id="v-info" aria-label="숙소와 교통"></section>
+    </div>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <button data-go="v-home" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>홈</button>
+  <button data-go="v-schedule"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>일정</button>
+  <button data-go="v-info"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01"/></svg>숙소·교통</button>
+</nav>
+
+<div class="modal-bg" id="pw-modal" hidden>
+  <form class="modal" id="pw-form" role="dialog" aria-modal="true" aria-labelledby="pw-h">
+    <h2 id="pw-h" style="font-size:18px">TF팀 편집</h2>
+    <p class="small" style="font-size:13px;line-height:1.5">편집 비밀번호를 입력해 주세요. 저장하면 구글 시트에 바로 반영돼요.</p>
+    <label for="pw-input" class="small">비밀번호</label>
+    <input type="password" id="pw-input" autocomplete="current-password" required>
+    <p class="err" id="pw-err" role="alert"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="btn ghost sq" id="pw-cancel">취소</button>
+      <button type="submit" class="btn dark sq" id="pw-ok">확인</button>
+    </div>
+  </form>
+</div>
+
+<script src="seed.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
