@@ -1,7 +1,7 @@
 // 제주도 간사리트릿 — page logic. Data comes from the Apps Script web app bound to the sheet.
 
 // After deploying apps-script/Code.gs as a web app, paste its URL here.
-const SCRIPT_URL = '';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTZB3WunopNPm3VKQEEGyE_TOl6dySCGs5S7FjI29nkX4D1Yr81N-PIOc1Z02gnWLFqw/exec';
 const POLL_MS = 20000;
 const CACHE_KEY = 'jeju-retreat-cache-v1';
 const L = window.Logic;
